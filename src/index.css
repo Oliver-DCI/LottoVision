@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #07051a;
+  --color-bg-card: rgba(20, 15, 60, 0.4);
+  --color-accent: #a855f7;
+}
+
+:root {
+  background-color: #07051a;
+  color: white;
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Der massive Glow-Hintergrund */
+.glow-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow-sphere {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  /* Viel helleres Purple mit mehr Opacity */
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  top: -200px;
+  left: -200px;
+  animation: float 15s infinite alternate;
+}
+
+.sphere-2 {
+  top: auto;
+  left: auto;
+  bottom: -200px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+  animation: float 20s infinite alternate-reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(150px, 100px) scale(1.3); }
+}
